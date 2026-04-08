@@ -1,0 +1,2690 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="O'zbekiston bank kartalari - Humo, Uzcard, Visa, Mastercard, UnionPay. Milliy va xalqaro to'lov kartalarini bir joydan toping.">
+    <title>Karta Markazi - O'zbekiston Bank Kartalari</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+  --oltin: #D97706;
+  --tilla: #F59E0B;
+  --suzani-kok: #1E3A8A;
+  --suzani-yashil: #047857;
+  --atlas-qizil: #991B1B;
+  --atlas-yashil: #065F46;
+  --qizil-jiyda: #7C2D12;
+  --zamcha: #92400E;
+  --kumush: #9CA3AF;
+  --cream: #FDF6E3;
+  --och-kok: #BFDBFE;
+  --och-yashil: #ECFCCB;
+  --och-qizil: #FECACA;
+  --error-red: #DC2626;
+  --success-green: #059669;
+}
+
+        [data-theme="dark"] {
+            --cream: #1a1a1a;
+            --kumush: #4a4a4a;
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--cream);
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D97706' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            color: #451A03;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .card-info,
+        body.dark-mode .modal-content {
+            background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
+            color: #e0e0e0;
+        }
+        
+        body.dark-mode .card-features li {
+            color: #d0d0d0;
+        }
+        
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group select,
+        body.dark-mode textarea {
+            background: #333;
+            color: #fff;
+            border-color: #555;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            z-index: 9999;
+            background: var(--oltin);
+            color: white;
+            padding: 1rem;
+            text-decoration: none;
+            font-weight: 700;
+        }
+        
+        .skip-link:focus {
+            left: 0;
+            top: 0;
+        }
+
+        #cookieConsent {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--atlas-yashil);
+            color: white;
+            padding: 1rem;
+            z-index: 9999;
+            text-align: center;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+        }
+        
+        #cookieConsent a {
+            color: var(--tilla);
+            text-decoration: underline;
+        }
+        
+        #cookieConsent button {
+            margin-left: 1rem;
+            padding: 0.5rem 1.5rem;
+            background: var(--oltin);
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        #cookieConsent button:hover {
+            background: var(--tilla);
+            transform: translateY(-2px);
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        
+        .lang-btn {
+            padding: 0.4rem 0.8rem;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid transparent;
+            color: white;
+            cursor: pointer;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        .lang-btn:hover, .lang-btn.active {
+            background: var(--oltin);
+            border-color: var(--tilla);
+            transform: translateY(-2px);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--atlas-yashil) 0%, var(--suzani-yashil) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            border-bottom: 4px solid var(--oltin);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(90deg, var(--oltin) 0px, var(--tilla) 20px, var(--oltin) 40px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--tilla);
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+        }
+
+        .logo::after {
+            content: '✦';
+            position: absolute;
+            right: -25px;
+            top: -5px;
+            color: var(--oltin);
+            font-size: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 1.05rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--tilla);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--tilla);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(6, 95, 70, 0.95), rgba(30, 58, 138, 0.9)), url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 0 L100 50 L50 100 L0 50 Z' fill='none' stroke='%23D97706' stroke-width='0.5' opacity='0.3'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%23F59E0B' stroke-width='0.5' opacity='0.2'/%3E%3C/svg%3E");
+            background-size: cover, 200px 200px;
+            color: white;
+            padding: 7rem 0;
+            text-align: center;
+            border-bottom: 6px solid var(--oltin);
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: repeating-linear-gradient(90deg, var(--atlas-qizil) 0px, var(--oltin) 30px, var(--tilla) 60px, var(--oltin) 90px, var(--atlas-qizil) 120px);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--tilla);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto 1.5rem;
+            position: relative;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 3px solid var(--tilla);
+            border-radius: 50px;
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.95);
+            transition: all 0.3s;
+            font-family: 'Lato', sans-serif;
+        }
+        
+        .search-box:focus {
+            outline: none;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+            transform: scale(1.02);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--oltin);
+            font-size: 1.3rem;
+        }
+
+        #compareBar {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            z-index: 998;
+            border: 3px solid var(--oltin);
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        #compareBar.active {
+            display: flex;
+        }
+        
+        .compare-count {
+            background: var(--oltin);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        
+        .compare-btn {
+            padding: 0.6rem 1.5rem;
+            background: var(--suzani-yashil);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .compare-btn:hover {
+            background: var(--atlas-yashil);
+            transform: translateY(-2px);
+        }
+
+        .filter-section {
+            background-color: white;
+            padding: 2.5rem 0;
+            border-bottom: 3px solid var(--oltin);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .filter-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--suzani-yashil);
+            background-color: transparent;
+            color: var(--suzani-yashil);
+            cursor: pointer;
+            border-radius: 30px;
+            font-family: 'Lato', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(217, 119, 6, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .filter-btn:hover::before {
+            left: 100%;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--suzani-yashil);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(217, 119, 6, 0.3);
+            border-color: var(--oltin);
+        }
+
+        .cards-section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--atlas-yashil);
+            margin-bottom: 4rem;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .section-title::before {
+            content: '❧';
+            display: block;
+            color: var(--oltin);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--oltin), var(--tilla), var(--oltin), transparent);
+            margin: 1.5rem auto 0;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 3rem;
+        }
+
+        .card-item {
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            border: 2px solid transparent;
+            position: relative;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .card-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--oltin), var(--tilla), var(--oltin));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card-item:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: var(--oltin);
+        }
+
+        .card-item:hover::before {
+            opacity: 1;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--oltin), var(--tilla));
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .card-compare {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            z-index: 10;
+        }
+        
+        .card-compare input[type="checkbox"] {
+            display: none;
+        }
+        
+        .card-compare label {
+            background: rgba(255,255,255,0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--suzani-yashil);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .card-compare input[type="checkbox"]:checked + label {
+            background: var(--suzani-yashil);
+            color: white;
+            border-color: var(--tilla);
+        }
+
+        .card-visual {
+            height: 220px;
+            background: linear-gradient(135deg, var(--suzani-yashil) 0%, var(--suzani-kok) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-representation {
+            width: 300px;
+            height: 180px;
+            border-radius: 14px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            overflow: hidden;
+            transition: transform 0.4s;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .card-item:hover .card-representation {
+            transform: scale(1.05) rotateY(5deg);
+        }
+
+        .card-chip {
+            position: absolute;
+            top: 35px;
+            left: 35px;
+            width: 45px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--tilla) 0%, var(--oltin) 100%);
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-chip::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .card-number {
+            position: absolute;
+            bottom: 65px;
+            left: 35px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.95);
+            letter-spacing: 3px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            font-weight: 600;
+        }
+
+        .card-logo {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.95);
+            font-style: italic;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+
+        .card-representation.humo-classic {
+            background: linear-gradient(135deg, var(--atlas-qizil) 0%, #7F1D1D 50%, #450A0A 100%);
+            border: 2px solid var(--oltin);
+        }
+        .card-representation.humo-classic::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='2' fill='%23D97706' opacity='0.3'/%3E%3Ccircle cx='10' cy='10' r='1.5' fill='%23F59E0B' opacity='0.2'/%3E%3Ccircle cx='30' cy='30' r='1.5' fill='%23F59E0B' opacity='0.2'/%3E%3C/svg%3E");
+            opacity: 0.4;
+        }
+        .card-representation.humo-classic::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.2) 0%, transparent 70%);
+        }
+
+        .card-representation.humo-visa {
+            background: linear-gradient(135deg, var(--atlas-qizil) 0%, #7C3AED 50%, var(--suzani-kok) 100%);
+            border: 2px solid var(--tilla);
+        }
+        .card-representation.humo-visa::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L35 25 L55 30 L35 35 L30 55 L25 35 L5 30 L25 25 Z' fill='none' stroke='%23F59E0B' stroke-width='0.5' opacity='0.2'/%3E%3C/svg%3E");
+        }
+
+        .card-representation.uzcard-standard {
+            background: linear-gradient(135deg, var(--atlas-yashil) 0%, var(--suzani-yashil) 50%, #064E3B 100%);
+            border: 2px solid var(--oltin);
+        }
+        .card-representation.uzcard-standard::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='10' y='10' width='30' height='30' fill='none' stroke='%23D97706' stroke-width='0.5' opacity='0.25'/%3E%3Ccircle cx='25' cy='25' r='10' fill='none' stroke='%23F59E0B' stroke-width='0.5' opacity='0.2'/%3E%3C/svg%3E");
+        }
+
+        .card-representation.uzcard-duo {
+            background: linear-gradient(135deg, var(--atlas-yashil) 0%, #2563EB 50%, var(--suzani-kok) 100%);
+            border: 2px solid var(--tilla);
+        }
+        .card-representation.uzcard-duo::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(245, 158, 11, 0.1) 10px, rgba(245, 158, 11, 0.1) 20px);
+        }
+
+        .card-representation.visa-classic {
+            background: linear-gradient(135deg, var(--suzani-kok) 0%, #1E40AF 50%, var(--suzani-kok) 100%);
+            border: 2px solid var(--oltin);
+        }
+        .card-representation.visa-classic::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0 L40 20 L20 40 L0 20 Z' fill='none' stroke='%23F59E0B' stroke-width='0.5' opacity='0.25'/%3E%3C/svg%3E");
+        }
+
+        .card-representation.visa-platinum {
+            background: linear-gradient(135deg, #6B7280 0%, #9CA3AF 50%, #4B5563 100%);
+            border: 3px solid var(--oltin);
+        }
+        .card-representation.visa-platinum .card-chip {
+            background: linear-gradient(135deg, #FCD34D 0%, var(--oltin) 100%);
+            border: 2px solid rgba(255,255,255,0.6);
+        }
+        .card-representation.visa-platinum::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='15' cy='15' r='3' fill='%23D97706' opacity='0.3'/%3E%3Ccircle cx='5' cy='5' r='2' fill='%23F59E0B' opacity='0.2'/%3E%3Ccircle cx='25' cy='25' r='2' fill='%23F59E0B' opacity='0.2'/%3E%3C/svg%3E");
+        }
+
+        .card-representation.visa-infinite {
+            background: linear-gradient(135deg, #111827 0%, #000000 50%, var(--suzani-kok) 100%);
+            border: 3px solid var(--oltin);
+            box-shadow: 0 0 20px rgba(217, 119, 6, 0.3);
+        }
+        .card-representation.visa-infinite::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+        }
+        .card-representation.visa-infinite::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 10 L70 40 L40 70 L10 40 Z' fill='none' stroke='%23D97706' stroke-width='0.5' opacity='0.15'/%3E%3C/svg%3E");
+        }
+        .card-representation.visa-infinite .card-logo {
+            color: var(--tilla);
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .card-representation.mc-standard {
+            background: linear-gradient(135deg, #DC2626 0%, var(--tilla) 50%, #DC2626 100%);
+            border: 2px solid white;
+        }
+        .card-representation.mc-standard::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 50%;
+            box-shadow: -25px 0 0 rgba(255,255,255,0.25);
+        }
+        .card-representation.mc-standard::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='25' cy='25' r='8' fill='none' stroke='white' stroke-width='0.5' opacity='0.2'/%3E%3C/svg%3E");
+        }
+
+        .card-representation.mc-elite {
+            background: linear-gradient(135deg, #111827 0%, #000000 50%, #7F1D1D 100%);
+            border: 3px solid var(--tilla);
+        }
+        .card-representation.mc-elite::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 40%, rgba(245, 158, 11, 0.1) 50%, transparent 60%);
+        }
+        .card-representation.mc-elite::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 10 L50 30 L30 50 L10 30 Z' fill='none' stroke='%23D97706' stroke-width='0.5' opacity='0.2'/%3E%3C/svg%3E");
+        }
+        .card-representation.mc-elite .card-logo {
+            color: var(--tilla);
+            font-weight: 800;
+        }
+
+        .card-representation.union-start {
+            background: linear-gradient(135deg, #BE185D 0%, var(--tilla) 50%, #BE185D 100%);
+            border: 2px solid white;
+        }
+        .card-representation.union-start::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 70%;
+            height: 70%;
+            background: radial-gradient(circle at bottom right, rgba(255,255,255,0.25), transparent);
+        }
+        .card-representation.union-start::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='5' y='5' width='30' height='30' fill='none' stroke='white' stroke-width='0.5' opacity='0.15'/%3E%3C/svg%3E");
+        }
+
+        .card-representation.union-platinum {
+            background: linear-gradient(135deg, #7C3AED 0%, #BE185D 50%, var(--tilla) 100%);
+            border: 3px solid var(--tilla);
+        }
+        .card-representation.union-platinum::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(252, 211, 77, 0.1) 15px, rgba(252, 211, 77, 0.1) 30px);
+        }
+
+        .card-representation.visa-virtual {
+            background: linear-gradient(135deg, #2563EB 0%, #7C3AED 33%, #DC2626 66%, var(--tilla) 100%);
+            border: 2px dashed var(--oltin);
+        }
+        .card-representation.visa-virtual::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+            transform: translate(-50%, -50%);
+        }
+        .card-representation.visa-virtual::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='15' cy='15' r='4' fill='none' stroke='white' stroke-width='0.5' opacity='0.2'/%3E%3C/svg%3E");
+        }
+
+        .card-info {
+            padding: 2rem;
+            background: linear-gradient(to bottom, white, #FEF3C7);
+            border-top: 3px solid var(--oltin);
+        }
+
+        .card-type {
+            font-size: 0.9rem;
+            color: var(--oltin);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-type::before {
+            content: '✦';
+            color: var(--tilla);
+        }
+
+        .card-name {
+            font-size: 1.6rem;
+            color: var(--atlas-yashil);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .card-bank {
+            font-size: 1rem;
+            color: var(--zamcha);
+            margin-bottom: 1.2rem;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .card-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            padding-left: 0.5rem;
+        }
+
+        .card-features li {
+            padding: 0.4rem 0;
+            font-size: 0.95rem;
+            color: #451A03;
+            position: relative;
+            padding-left: 1.5rem;
+            border-bottom: 1px dotted rgba(217, 119, 6, 0.3);
+        }
+
+        .card-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--suzani-yashil);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .card-price {
+            font-size: 2rem;
+            color: var(--atlas-qizil);
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            font-family: 'Cormorant Garamond', serif;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .card-price span {
+            font-size: 1rem;
+            color: var(--zamcha);
+            font-weight: 500;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .buy-btn {
+            flex: 1;
+            padding: 1.1rem;
+            background: linear-gradient(135deg, var(--atlas-yashil) 0%, var(--suzani-yashil) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(6, 95, 70, 0.3);
+        }
+
+        .buy-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .buy-btn:hover::before {
+            left: 100%;
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(6, 95, 70, 0.4);
+            background: linear-gradient(135deg, var(--suzani-yashil) 0%, var(--atlas-yashil) 100%);
+        }
+
+        .details-btn {
+            padding: 1.1rem;
+            background: transparent;
+            color: var(--suzani-yashil);
+            border: 2px solid var(--suzani-yashil);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .details-btn:hover {
+            background: var(--suzani-yashil);
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: linear-gradient(to bottom, white, #FEF3C7);
+            padding: 3rem;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 4px solid var(--oltin);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+        }
+
+        .modal-content::before {
+            content: '❧';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--oltin);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--atlas-qizil);
+            transition: all 0.3s;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            background: var(--och-qizil);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-size: 2.2rem;
+            color: var(--atlas-yashil);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            color: var(--qizil-jiyda);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input, .form-group select, textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #D4C5B0;
+            border-radius: 8px;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .form-group input:focus, .form-group select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--oltin);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: var(--error-red);
+            background: #FEF2F2;
+        }
+
+        .form-group input.success {
+            border-color: var(--success-green);
+        }
+
+        .error-message {
+            color: var(--error-red);
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--oltin) 0%, var(--tilla) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(217, 119, 6, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .details-content {
+            max-width: 700px;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .detail-item {
+            background: rgba(217, 119, 6, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--oltin);
+        }
+        
+        .detail-label {
+            font-size: 0.85rem;
+            color: var(--zamcha);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+        
+        .detail-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--atlas-yashil);
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--atlas-yashil) 0%, var(--suzani-yashil) 100%);
+            color: white;
+            padding: 4rem 0 1rem;
+            margin-top: 5rem;
+            border-top: 6px solid var(--oltin);
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: repeating-linear-gradient(90deg, var(--atlas-qizil) 0px, var(--oltin) 40px, var(--tilla) 80px, var(--oltin) 120px, var(--atlas-qizil) 160px);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--tilla);
+            margin-bottom: 1.2rem;
+            font-size: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--oltin);
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            line-height: 1.9;
+            transition: all 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--tilla);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--oltin);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+        }
+
+        .success-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, var(--atlas-yashil) 0%, var(--suzani-yashil) 100%);
+            color: white;
+            padding: 3rem 4rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 3000;
+            text-align: center;
+            border: 4px solid var(--oltin);
+        }
+
+        .success-message h3 {
+            color: var(--tilla);
+            margin-bottom: 0.8rem;
+            font-size: 1.8rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .checkmark {
+            font-size: 4rem;
+            color: var(--tilla);
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 0.5rem;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media print {
+            header, footer, .filter-section, .buy-btn, .details-btn, .card-compare, #compareBar, #cookieConsent, .lang-switcher {
+                display: none !important;
+            }
+            
+            .card-item {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                border: 1px solid #ccc;
+                margin-bottom: 1rem;
+            }
+            
+            .hero {
+                background: white !important;
+                color: black !important;
+                padding: 1rem !important;
+            }
+            
+            .card-visual {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-representation {
+                width: 260px;
+                height: 160px;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-container {
+                padding: 0 1rem;
+            }
+            
+            #compareBar {
+                flex-direction: column;
+                border-radius: 20px;
+                padding: 1rem;
+            }
+            
+            .lang-switcher {
+                order: -1;
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #backToTop {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--oltin);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 997;
+        }
+        
+        #backToTop:hover {
+            background: var(--tilla);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link" data-i18n="skipLink">Asosiy tarkibga o'tish</a>
+
+    <div id="cookieConsent">
+        <p data-i18n="cookieText">Sayt cookie fayllaridan foydalanadi.</p>
+        <button onclick="acceptCookies()" data-i18n="cookieBtn">Roziman</button>
+    </div>
+
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">Karta Markazi</a>
+            <ul class="nav-links">
+                <li><a href="#home" data-i18n="navHome">Bosh sahifa</a></li>
+                <li><a href="#cards" data-i18n="navCards">Kartalar</a></li>
+                <li><a href="#about" data-i18n="navAbout">Biz haqimizda</a></li>
+                <li><a href="#contact" data-i18n="navContact">Aloqa</a></li>
+            </ul>
+            <div class="lang-switcher">
+                <button class="lang-btn active" onclick="setLanguage('uz')" title="O'zbek">UZ</button>
+                <button class="lang-btn" onclick="setLanguage('ru')" title="Русский">RU</button>
+                <button class="lang-btn" onclick="setLanguage('en')" title="English">EN</button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1 data-i18n="heroTitle">O'zbekiston Bank Kartalari</h1>
+            <p data-i18n="heroText">Milliy va xalqaro to'lov kartalarini bir joydan toping. Humo, Uzcard, Visa, Mastercard va UnionPay kartalarini onlayn buyurtma qiling.</p>
+            <div class="search-container">
+                <input type="search" id="cardSearch" class="search-box" data-i18n-placeholder="searchPlaceholder" placeholder="Karta nomi, bank yoki turini qidiring..." aria-label="Kartalarni qidirish">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-container">
+                <button class="filter-btn active" onclick="filterCards('all')" data-i18n="filterAll">Barchasi</button>
+                <button class="filter-btn" onclick="filterCards('humo')">Humo</button>
+                <button class="filter-btn" onclick="filterCards('uzcard')">Uzcard</button>
+                <button class="filter-btn" onclick="filterCards('visa')">Visa</button>
+                <button class="filter-btn" onclick="filterCards('mastercard')">Mastercard</button>
+                <button class="filter-btn" onclick="filterCards('unionpay')">UnionPay</button>
+            </div>
+        </div>
+    </section>
+
+    <div id="compareBar">
+        <span class="compare-count" id="compareCount">0</span>
+        <span data-i18n="compareText">ta karta tanlandi</span>
+        <button class="compare-btn" onclick="openCompareModal()" data-i18n="compareBtn">Solishtirish</button>
+        <button class="compare-btn" onclick="clearCompare()" style="background:var(--atlas-qizil);" data-i18n="clearBtn">Tozalash</button>
+    </div>
+
+    <main id="main-content">
+        <section class="cards-section" id="cards">
+            <div class="container">
+                <h2 class="section-title" data-i18n="cardsTitle">Mavjud Kartalar</h2>
+                <div class="cards-grid" id="cardsContainer">
+                    
+                    <div class="card-item" data-category="humo" data-card-id="humo-classic" itemscope itemtype="https://schema.org/FinancialProduct">
+                        <div class="card-compare">
+                            <input type="checkbox" id="compare-humo-classic" onchange="toggleCompare('humo-classic', 'Humo Classic', 'Milliy Bank')">
+                            <label for="compare-humo-classic" data-i18n="compareLabel">Solishtirish</label>
+                        </div>
+                        <div class="card-badge" itemprop="category" data-i18n="badgePopular">Ommabop</div>
+                        <div class="card-visual">
+                            <div class="card-representation humo-classic">
+                                <div class="card-chip"></div>
+                                <div class="card-number">8600 12** **** 3456</div>
+                                <div class="card-logo" itemprop="name">HUMO</div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-type" data-i18n="typeNational">Milliy tizim</div>
+                            <h3 class="card-name">Humo Classic</h3>
+                            <p class="card-bank" itemprop="provider" itemscope itemtype="https://schema.org/BankOrCreditUnion">
+                                <span itemprop="name">Milliy Bank (NBU)</span>
+                            </p>
+                            <ul class="card-features">
+                                <li data-i18n="featNfc">Kontaktsiz to'lov (NFC)</li>
+                                <li data-i18n="featZeroFee">0% komissiya ichki o'tkazmalar</li>
+                                <li>HumoPay</li>
+                                <li data-i18n="featVirtual">Virtual kartani ochish</li>
+                            </ul>
+                            <div class="card-price" itemprop="price" content="0"><span data-i18n="priceFree">Bepul</span> <span>/ <span data-i18n="priceOpen">ochish</span></span></div>
+                            <div class="card-actions">
+                                <button class="buy-btn" onclick="openModal('Humo Classic', 'Milliy Bank', 0)" data-i18n="btnOrder">Buyurtma berish</button>
+                                <button class="details-btn" onclick="openDetails('humo-classic')" data-i18n="btnDetails">Batafsil</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-item" data-category="humo" data-card-id="humo-visa" itemscope itemtype="https://schema.org/FinancialProduct">
+                        <div class="card-compare">
+                            <input type="checkbox" id="compare-humo-visa" onchange="toggleCompare('humo-visa', 'Humo Visa Co-Badge', 'Trustbank')">
+                            <label for="compare-humo-visa" data-i18n="compareLabel">Solishtirish</label>
+                        </div>
+                        <div class="card-visual">
+                            <div class="card-representation humo-visa">
+                                <div class="card-chip"></div>
+                                <div class="card-number">8600 45** **** 7890</div>
+                                <div class="card-logo" itemprop="name">HUMO+VISA</div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-type" data-i18n="typeDual">Ikki tizimli</div>
+                            <h3 class="card-name">Humo Visa Co-Badge</h3>
+                            <p class="card-bank" itemprop="provider" itemscope itemtype="https://schema.org/BankOrCreditUnion">
+                                <span itemprop="name">Trustbank</span>
+                            </p>
+                            <ul class="card-features">
+                                <li data-i18n="featDualSystem">Ikki tizimli karta (Humo + Visa)</li>
+                                <li data-i18n="featInternational">Xalqaro to'lovlar</li>
+                                <li data-i18n="featCurrency">Valyuta konvertatsiyasi</li>
+                                <li data-i18n="featAbroad">Chetda ishlash</li>
+                            </ul>
+                            <div class="card-price" itemprop="price" content="30000">30,000 <span>so'm</span></div>
+                            <div class="card-actions">
+                                <button class="buy-btn" onclick="openModal('Humo Visa Co-Badge', 'Trustbank', 30000)" data-i18n="btnOrder">Buyurtma berish</button>
+                                <button class="details-btn" onclick="openDetails('humo-visa')" data-i18n="btnDetails">Batafsil</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-item" data-category="uzcard" data-card-id="uzcard-standard" itemscope itemtype="https://schema.org/FinancialProduct">
+                        <div class="card-compare">
+                            <input type="checkbox" id="compare-uzcard-standard" onchange="toggleCompare('uzcard-standard', 'Uzcard Standard', 'Kapitalbank')">
+                            <label for="compare-uzcard-standard" data-i18n="compareLabel">Solishtirish</label>
+                        </div>
+                        <div class="card-badge" itemprop="category" data-i18n="badgeFast">Tezkor</div>
+                        <div class="card-visual">
+                            <div class="card-representation uzcard-standard">
+                                <div class="card-chip"></div>
+                                <div class="card-number">8600 56** **** 1234</div>
+                                <div class="card-logo" itemprop="name">UZCARD</div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-type" data-i18n="typeNational">Milliy tizim</div>
+                            <h3 class="card-name">Uzcard Standard</h3>
+                            <p class="card-bank" itemprop="provider" itemscope itemtype="https://schema.org/BankOrCreditUnion">
+                                <span itemprop="name">Kapitalbank</span>
+                            </p>
+                            <ul class="card-features">
+                                <li data-i18n="featUzbPay">O'zbekiston bo'ylab to'lovlar</li>
+                                <li>P2P</li>
+                                <li data-i18n="featCash1">Naqd pul yechish 1%</li>
+                                <li data-i18n="featOnline">Onlayn xaridlar</li>
+                            </ul>
+                            <div class="card-price" itemprop="price" content="50000">50,000 <span>so'm</span></div>
+                            <div class="card-actions">
+                                <button class="buy-btn" onclick="openModal('Uzcard Standard', 'Kapitalbank', 50000)" data-i18n="btnOrder">Buyurtma berish</button>
+                                <button class="details-btn" onclick="openDetails('uzcard-standard')" data-i18n="btnDetails">Batafsil</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-item" data-category="uzcard" data-card-id="uzcard-duo" itemscope itemtype="https://schema.org/FinancialProduct">
+                        <div class="card-compare">
+                            <input type="checkbox" id="compare-uzcard-duo" onchange="toggleCompare('uzcard-duo', 'Uzcard Duo', 'Ipak Yuli Bank')">
+                            <label for="compare-uzcard-duo" data-i18n="compareLabel">Solishtirish</label>
+                        </div>
+                        <div class="card-visual">
+                            <div class="card-representation uzcard-duo">
+                                <div class="card-chip"></div>
+                                <div class="card-number">8600 78** **** 5678</div>
+                                <div class="card-logo" itemprop="name">UZCARD</div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-type" data-i18n="typeNatInt">Milliy + Xalqaro</div>
+                            <h3 class="card-name">Uzcard Duo</h3>
+                            <p class="card-bank" itemprop="provider" itemscope itemtype="https://schema.org/BankOrCreditUnion">
+                                <span itemprop="name">Ipak Yuli Bank</span>
+                            </p>
+                            <ul class="card-features">
+                                <li data-i18n="featOneCard">Bitta karta - ikki tizim</li>
+                                <li>Uzcard + Mastercard</li>
+                                <li data-i18n="featOnlineReg">Onlayn rasmiylashtirish</li>
+                                <li data-i18n="featFreeService">Bepul xizmat ko'rsatish</li>
+                            </ul>
+                            <div class="card-price" itemprop="price" content="0"><span data-i18n="priceFree">Bepul</span> <span>/ <span data-i18n="priceOpen">ochish</span></span></div>
+                            <div class="card-actions">
+                                <button class="buy-btn" onclick="openModal('Uzcard Duo', 'Ipak Yuli Bank', 0)" data-i18n="btnOrder">Buyurtma berish</button>
+                                <button class="details-btn" onclick="openDetails('uzcard-duo')" data-i18n="btnDetails">Batafsil</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-item" data-category="visa" data-card-id="visa-classic" itemscope itemtype="https://schema.org/FinancialProduct">
+                        <div class="card-compare">
+                            <input type="checkbox" id="compare-visa-classic" onchange="toggleCompare('visa-classic', 'Visa Classic', 'Kapitalbank')">
+                            <label for="compare-visa-classic" data-i18n="compareLabel">Solishtirish</label>
+                        </div>
+                        <div class="card-badge" itemprop="category" data-i18n="badgeInternational">Xalqaro</div>
+                        <div class="card-visual">
+                            <div class="card-representation visa-classic">
+                                <div class="card-chip"></div>
+                                <div class="card-number">4278 31** **** 9012</div>
+                                <div class="card-logo" itemprop="name">VISA</div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-type" data-i18n="typeInternational">Xalqaro tizim</div>
+                            <h3 class="card-name">Visa Classic</h3>
+                            <p class="card-bank" itemprop="provider" itemscope itemtype="https://schema.org/BankOrCreditUnion">
+                                <span itemprop="name">Kapitalbank</span>
+                            </p>
+                            <ul class="card-features">
+                                <li data-i18n="feat2mAtm">Dunyo bo'ylab 2M+ ATM</li>
+                                <li data-i18n="featMultiCurr">UZS/USD valyutalar</li>
+                                <li data-i18n="featOnline">Onlayn xaridlar</li>
+                                <li>GCAS</li>
+                            </ul>
+                            <div class="card-price" itemprop="price" content="0"><span data-i18n="priceFree">Bepul</span> <span>/ <span data-i18n="priceOpen">ochish</span></span></div>
+                            <div class="card-actions">
+                                <button class="buy-btn" onclick="openModal('Visa Classic', 'Kapitalbank', 0)" data-i18n="btnOrder">Buyurtma berish</button>
+                                <button class="details-btn" onclick="openDetails('visa-classic')" data-i18n="btnDetails">Batafsil</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-item" data-category="visa" data-card-id="visa-platinum" itemscope itemtype="https://schema.org/FinancialProduct">
+                        <div class="card-compare">
+                            <input type="checkbox" id="compare-visa-platinum" onchange="toggleCompare('visa-platinum', 'Visa Platinum', 'Milliy Bank')">
+                            <label for="compare-visa-platinum" data-i18n="compareLabel">Solishtirish</label>
+                        </div>
+                        <div class="card-badge" itemprop="category" data-i18n="badgePremium">Premium</div>
+                        <div class="card-visual">
+                            <div class="card-representation visa-platinum">
+                                <div class="card-chip"></div>
+                                <div class="card-number">4140 84** **** 3456</div>
+                                <div class="card-logo" itemprop="name">VISA PLATINUM</div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-type" data-i18n="typePremium">Premium</div>
+                            <h3 class="card-name">Visa Platinum</h3>
+                            <p class="card-bank" itemprop="provider" itemscope itemtype="https://schema.org/BankOrCreditUnion">
+                                <span itemprop="name">Milliy Bank (NBU)</span>
+                            </p>
+                            <ul class="card-features">
+                                <li>DragonPass</li>
+                                <li data-i18n="featTravelIns">Sayohat sug'urtasi</li>
+                                <li data-i18n="featFastTrack">Fast Track aeroport</li>
+                                <li data-i18n="featConcierge">Concierge xizmati</li>
+                            </ul>
+                            <div class="card-price" itemprop="price" content="100000">100,000 <span>so'm</span></div>
+                            <div class="card-actions">
+                                <button class="buy-btn" onclick="openModal('Visa Platinum', 'Milliy Bank', 100000)" data-i18n="btnOrder">Buyurtma berish</button>
+                                <button class="details-btn" onclick="openDetails('visa-platinum')" data-i18n="btnDetails">Batafsil</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-item" data-category="visa" data-card-id="visa-infinite" itemscope itemtype="https://schema.org/FinancialProduct">
+                        <div class="card-compare">
+                            <input type="checkbox" id="compare-visa-infinite" onchange="toggleCompare('visa-infinite', 'Visa Infinite', 'Orient Finans Bank')">
+                            <label for="compare-visa-infinite')" data-i18n="compareLabel">Solishtirish</label>
+                        </div>
+                        <div class="card-badge" itemprop="category" data-i18n="badgeVIP">VIP</div>
+                        <div class="card-visual">
+                            <div class="card-representation visa-infinite">
+                                <div class="card-chip"></div>
+                                <div class="card-number">4108 59** **** 7890</div>
+                                <div class="card-logo" itemprop="name">VISA INFINITE</div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-type" data-i18n="typeVIP">VIP Premium</div>
+                            <h3 class="card-name">Visa Infinite</h3>
+                            <p class="card-bank" itemprop="provider" itemscope itemtype="https://schema.org/BankOrCreditUnion">
+                                <span itemprop="name">Orient Finans Bank</span>
+                            </p>
+                            <ul class="card-features">
+                                <li data-i18n="featLoungeKey">Lounge Key - 1000+ zal</li>
+                                <li data-i18n="featFastTrack">Fast Track aeroport</li>
+                                <li data-i18n="featConcierge24">Concierge 24/7</li>
+                                <li data-i18n="featIns500">Sayohat sug'urtasi $500k</li>
+                            </ul>
+                            <div class="card-price" itemprop="price" content="250000">250,000 <span>so'm</span></div>
+                            <div class="card-actions">
+                                <button class="buy-btn" onclick="openModal('Visa Infinite', 'Orient Finans Bank', 250000)" data-i18n="btnOrder">Buyurtma berish</button>
+                                <button class="details-btn" onclick="openDetails('visa-infinite')" data-i18n="btnDetails">Batafsil</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-item" data-category="mastercard" data-card-id="mc-standard" itemscope itemtype="https://schema.org/FinancialProduct">
+                        <div class="card-compare">
+                            <input type="checkbox" id="compare-mc-standard" onchange="toggleCompare('mc-standard', 'Mastercard Standard', 'Hamkorbank')">
+                            <label for="compare-mc-standard" data-i18n="compareLabel">Solishtirish</label>
+                        </div>
+                        <div class="card-visual">
+                            <div class="card-representation mc-standard">
+                                <div class="card-chip"></div>
+                                <div class="card-number">5312 45** **** 1234</div>
+                                <div class="card-logo" itemprop="name">Mastercard</div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-type" data-i18n="typeInternational">Xalqaro tizim</div>
+                            <h3 class="card-name">Mastercard Standard</h3>
+                            <p class="card-bank" itemprop="provider" itemscope itemtype="https://schema.org/BankOrCreditUnion">
+                                <span itemprop="name">Hamkorbank</span>
+                            </p>
+                            <ul class="card-features">
+                                <li data-i18n="feat210Countries">Dunyo bo'ylab 210 mamlakat</li>
+                                <li>Mastercard ID Check</li>
+                                <li>Priceless Cities</li>
+                                <li data-i18n="featFastTransfer">Tezkor o'tkazmalar</li>
+                            </ul>
+                            <div class="card-price" itemprop="price" content="50000">50,000 <span>so'm</span></div>
+                            <div class="card-actions">
+                                <button class="buy-btn" onclick="openModal('Mastercard Standard', 'Hamkorbank', 50000)" data-i18n="btnOrder">Buyurtma berish</button>
+                                <button class="details-btn" onclick="openDetails('mc-standard')" data-i18n="btnDetails">Batafsil</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-item" data-category="mastercard" data-card-id="mc-elite" itemscope itemtype="https://schema.org/FinancialProduct">
+                        <div class="card-compare">
+                            <input type="checkbox" id="compare-mc-elite" onchange="toggleCompare('mc-elite', 'Mastercard World Elite', 'Ipak Yuli Bank')">
+                            <label for="compare-mc-elite" data-i18n="compareLabel">Solishtirish</label>
+                        </div>
+                        <div class="card-badge" itemprop="category" data-i18n="badgePremium">Premium</div>
+                        <div class="card-visual">
+                            <div class="card-representation mc-elite">
+                                <div class="card-chip"></div>
+                                <div class="card-number">5312 87** **** 5678</div>
+                                <div class="card-logo" itemprop="name">WORLD ELITE</div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-type" data-i18n="typePremium">Premium</div>
+                            <h3 class="card-name">Mastercard World Elite</h3>
+                            <p class="card-bank" itemprop="provider" itemscope itemtype="https://schema.org/BankOrCreditUnion">
+                                <span itemprop="name">Ipak Yuli Bank</span>
+                            </p>
+                            <ul class="card-features">
+                                <li data-i18n="featLoungeKey">LoungeKey zallariga kirish</li>
+                                <li>World Elite Concierge</li>
+                                <li data-i18n="featDoubleCash">Double Cashback</li>
+                                <li data-i18n="featExclusive">Exclusive offers</li>
+                            </ul>
+                            <div class="card-price" itemprop="price" content="150000">150,000 <span>so'm</span></div>
+                            <div class="card-actions">
+                                <button class="buy-btn" onclick="openModal('Mastercard World Elite', 'Ipak Yuli Bank', 150000)" data-i18n="btnOrder">Buyurtma berish</button>
+                                <button class="details-btn" onclick="openDetails('mc-elite')" data-i18n="btnDetails">Batafsil</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-item" data-category="unionpay" data-card-id="union-start" itemscope itemtype="https://schema.org/FinancialProduct">
+                        <div class="card-compare">
+                            <input type="checkbox" id="compare-union-start" onchange="toggleCompare('union-start', 'UnionPay Start', 'Ipak Yuli Bank')">
+                            <label for="compare-union-start" data-i18n="compareLabel">Solishtirish</label>
+                        </div>
+                        <div class="card-visual">
+                            <div class="card-representation union-start">
+                                <div class="card-chip"></div>
+                                <div class="card-number">6200 12** **** 9012</div>
+                                <div class="card-logo" itemprop="name">UnionPay</div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-type" data-i18n="typeChina">Xitoy tizimi</div>
+                            <h3 class="card-name">UnionPay Start</h3>
+                            <p class="card-bank" itemprop="provider" itemscope itemtype="https://schema.org/BankOrCreditUnion">
+                                <span itemprop="name">Ipak Yuli Bank</span>
+                            </p>
+                            <ul class="card-features">
+                                <li data-i18n="featChinaPay">Xitoy bo'ylab to'lovlar</li>
+                                <li>AliExpress, TaoBao</li>
+                                <li data-i18n="featFee07">0.7% komissiya</li>
+                                <li data-i18n="featFreeService">Bepul xizmat ko'rsatish</li>
+                            </ul>
+                            <div class="card-price" itemprop="price" content="50000">50,000 <span>so'm</span></div>
+                            <div class="card-actions">
+                                <button class="buy-btn" onclick="openModal('UnionPay Start', 'Ipak Yuli Bank', 50000)" data-i18n="btnOrder">Buyurtma berish</button>
+                                <button class="details-btn" onclick="openDetails('union-start')" data-i18n="btnDetails">Batafsil</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-item" data-category="unionpay" data-card-id="union-platinum" itemscope itemtype="https://schema.org/FinancialProduct">
+                        <div class="card-compare">
+                            <input type="checkbox" id="compare-union-platinum" onchange="toggleCompare('union-platinum', 'UnionPay Platinum', 'Agrobank')">
+                            <label for="compare-union-platinum" data-i18n="compareLabel">Solishtirish</label>
+                        </div>
+                        <div class="card-badge" itemprop="category" data-i18n="badgePremium">Premium</div>
+                        <div class="card-visual">
+                            <div class="card-representation union-platinum">
+                                <div class="card-chip"></div>
+                                <div class="card-number">6200 34** **** 3456</div>
+                                <div class="card-logo" itemprop="name">UnionPay Platinum</div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-type" data-i18n="typePremium">Premium</div>
+                            <h3 class="card-name">UnionPay Platinum</h3>
+                            <p class="card-bank" itemprop="provider" itemscope itemtype="https://schema.org/BankOrCreditUnion">
+                                <span itemprop="name">Agrobank</span>
+                            </p>
+                            <ul class="card-features">
+                                <li data-i18n="featPremiumService">Premium xizmat ko'rsatish</li>
+                                <li data-i18n="featFee05">0.5% komissiya</li>
+                                <li data-i18n="featChinaVIP">Xitoy VIP zallari</li>
+                                <li data-i18n="featTravelIns">Travel insurance</li>
+                            </ul>
+                            <div class="card-price" itemprop="price" content="100000">100,000 <span>so'm</span></div>
+                            <div class="card-actions">
+                                <button class="buy-btn" onclick="openModal('UnionPay Platinum', 'Agrobank', 100000)" data-i18n="btnOrder">Buyurtma berish</button>
+                                <button class="details-btn" onclick="openDetails('union-platinum')" data-i18n="btnDetails">Batafsil</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-item" data-category="visa" data-card-id="visa-virtual" itemscope itemtype="https://schema.org/FinancialProduct">
+                        <div class="card-compare">
+                            <input type="checkbox" id="compare-visa-virtual" onchange="toggleCompare('visa-virtual', 'Visa Virtual', 'TBC Bank')">
+                            <label for="compare-visa-virtual" data-i18n="compareLabel">Solishtirish</label>
+                        </div>
+                        <div class="card-badge" itemprop="category" data-i18n="badgeVirtual">Virtual</div>
+                        <div class="card-visual">
+                            <div class="card-representation visa-virtual">
+                                <div class="card-chip"></div>
+                                <div class="card-number">4278 00** **** 0000</div>
+                                <div class="card-logo" itemprop="name">VISA VIRTUAL</div>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="card-type" data-i18n="typeVirtual">Onlayn karta</div>
+                            <h3 class="card-name">Visa Virtual</h3>
+                            <p class="card-bank" itemprop="provider" itemscope itemtype="https://schema.org/BankOrCreditUnion">
+                                <span itemprop="name">TBC Bank</span>
+                            </p>
+                            <ul class="card-features">
+                                <li data-i18n="featInstant">Tezda ochiladi</li>
+                                <li data-i18n="featIntShopping">Xalqaro xaridlar uchun</li>
+                                <li data-i18n="featSecurePay">Xavfsiz internet to'lovlari</li>
+                                <li data-i18n="featFreeOpen">Bepul ochish</li>
+                            </ul>
+                            <div class="card-price" itemprop="price" content="0"><span data-i18n="priceFree">Bepul</span> <span>/ <span data-i18n="priceOpen">ochish</span></span></div>
+                            <div class="card-actions">
+                                <button class="buy-btn" onclick="openModal('Visa Virtual', 'TBC Bank', 0)" data-i18n="btnOrder">Buyurtma berish</button>
+                                <button class="details-btn" onclick="openDetails('visa-virtual')" data-i18n="btnDetails">Batafsil</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="about" style="padding: 5rem 0; background: linear-gradient(to bottom, white, var(--cream));">
+            <div class="container">
+                <h2 class="section-title" data-i18n="aboutTitle">Biz Haqimizda</h2>
+                <div style="max-width: 800px; margin: 0 auto; text-align: center; font-size: 1.1rem; line-height: 2; color: var(--zamcha);">
+                    <p style="margin-bottom: 1.5rem;">
+                        <strong style="color: var(--atlas-yashil);">Karta Markazi</strong> - <span data-i18n="aboutText1">O'zbekistonning barcha milliy va xalqaro bank kartalarini bir joyda solishtirish va buyurtma qilish imkonini beruvchi yagona platforma.</span>
+                    </p>
+                    <p style="margin-bottom: 1.5rem;" data-i18n="aboutText2">
+                        Bizning maqsadimiz - mijozlarga eng qulay, eng arzon va eng mos kartani tanlashda yordam berish. Humo, Uzcard, Visa, Mastercard va UnionPay kartalari haqida to'liq ma'lumot bizda!
+                    </p>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                        <div style="padding: 2rem; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 4px solid var(--oltin);">
+                            <div style="font-size: 3rem; color: var(--oltin); margin-bottom: 0.5rem;">12+</div>
+                            <div style="color: var(--atlas-yashil); font-weight: 600;" data-i18n="statCards">Turli kartalar</div>
+                        </div>
+                        <div style="padding: 2rem; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 4px solid var(--oltin);">
+                            <div style="font-size: 3rem; color: var(--oltin); margin-bottom: 0.5rem;">10+</div>
+                            <div style="color: var(--atlas-yashil); font-weight: 600;" data-i18n="statBanks">Hamkor banklar</div>
+                        </div>
+                        <div style="padding: 2rem; background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 4px solid var(--oltin);">
+                            <div style="font-size: 3rem; color: var(--oltin); margin-bottom: 0.5rem;">24/7</div>
+                            <div style="color: var(--atlas-yashil); font-weight: 600;" data-i18n="statSupport">Onlayn qo'llab-quvvatlash</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" style="padding: 5rem 0;">
+            <div class="container">
+                <h2 class="section-title" data-i18n="contactTitle">Aloqa</h2>
+                <div style="max-width: 600px; margin: 0 auto; background: white; padding: 3rem; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.1); border: 2px solid var(--oltin);">
+                    <form onsubmit="event.preventDefault(); showSuccess(currentLang === 'uz' ? 'Xabaringiz yuborildi!' : currentLang === 'ru' ? 'Сообщение отправлено!' : 'Message sent!');">
+                        <div class="form-group">
+                            <label for="contactName" data-i18n="labelName">Ismingiz</label>
+                            <input type="text" id="contactName" required data-i18n-placeholder="placeholderName" placeholder="Ismingizni kiriting">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email</label>
+                            <input type="email" id="contactEmail" required placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage" data-i18n="labelMessage">Xabar</label>
+                            <textarea id="contactMessage" rows="4" style="width: 100%; padding: 1rem; border: 2px solid #D4C5B0; border-radius: 8px; font-family: 'Lato', sans-serif; resize: vertical;" required data-i18n-placeholder="placeholderMessage" placeholder="Xabaringizni yozing..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn" data-i18n="btnSend">Yuborish</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-i18n="footerTitle">Karta Markazi</h3>
+                    <p data-i18n="footerDesc">O'zbekistonning eng katta bank kartalari markaziy platformasi. Milliy va xalqaro kartalarni solishtiring va buyurtma qiling.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Telegram">📱</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Facebook">📘</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="footerCards">Kartalar</h3>
+                    <p><a href="#" onclick="filterCards('humo'); return false;">Humo</a></p>
+                    <p><a href="#" onclick="filterCards('uzcard'); return false;">Uzcard</a></p>
+                    <p><a href="#" onclick="filterCards('visa'); return false;">Visa</a></p>
+                    <p><a href="#" onclick="filterCards('mastercard'); return false;">Mastercard</a></p>
+                    <p><a href="#" onclick="filterCards('unionpay'); return false;">UnionPay</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="footerLinks">Foydali havolalar</h3>
+                    <p><a href="https://humo.uz" target="_blank">Humo</a></p>
+                    <p><a href="https://uzcard.uz" target="_blank">Uzcard</a></p>
+                    <p><a href="https://visa.com" target="_blank">Visa</a></p>
+                    <p><a href="https://mastercard.com" target="_blank">Mastercard</a></p>
+                    <p><a href="https://unionpay.com" target="_blank">UnionPay</a></p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="footerContact">Aloqa</h3>
+                    <p>📍 <span data-i18n="address">Toshkent, O'zbekiston</span></p>
+                    <p>📞 +998 71 123 45 67</p>
+                    <p>✉️ info@kartamarkazi.uz</p>
+                    <p>🕐 <span data-i18n="workHours">Dushanba-Shanba: 9:00 - 18:00</span></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 <span data-i18n="footerRights">Karta Markazi. Barcha huquqlar himoyalangan.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 class="modal-title" data-i18n="orderTitle">Karta Buyurtma Qilish</h2>
+            <form id="orderForm" onsubmit="handleOrder(event)">
+                <div class="form-group">
+                    <label for="cardType" data-i18n="labelCardType">Karta turi</label>
+                    <input type="text" id="cardType" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="bankName" data-i18n="labelBank">Bank</label>
+                    <input type="text" id="bankName" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="price" data-i18n="labelPrice">Narxi</label>
+                    <input type="text" id="price" readonly>
+                </div>
+                <div class="form-group">
+                    <label for="fullName" data-i18n="labelFullName">F.I.Sh.</label>
+                    <input type="text" id="fullName" required data-i18n-placeholder="placeholderFullName" placeholder="Familiya Ism Sharifingiz">
+                </div>
+                <div class="form-group">
+                    <label for="phone" data-i18n="labelPhone">Telefon raqam</label>
+                    <input type="tel" id="phone" required data-i18n-placeholder="placeholderPhone" placeholder="+998 90 123 45 67" pattern="[+]?[0-9\s\-\(\)]+">
+                </div>
+                <div class="form-group">
+                    <label for="passport" data-i18n="labelPassport">Pasport seriya va raqami</label>
+                    <input type="text" id="passport" required data-i18n-placeholder="placeholderPassport" placeholder="AA 1234567" pattern="[A-Z]{2}\s?[0-9]{7}">
+                </div>
+                <div class="form-group">
+                    <label for="address" data-i18n="labelAddress">Yetkazib berish manzili</label>
+                    <input type="text" id="address" required data-i18n-placeholder="placeholderAddress" placeholder="Toshkent sh., ...">
+                </div>
+                <button type="submit" class="submit-btn">
+                    <span class="spinner"></span>
+                    <span data-i18n="btnOrderSubmit">Buyurtma berish</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="detailsModal" class="modal">
+        <div class="modal-content details-content">
+            <span class="close-modal" onclick="closeDetails()">&times;</span>
+            <h2 class="modal-title" id="detailsTitle">Karta Tafsilotlari</h2>
+            <div id="detailsContent"></div>
+        </div>
+    </div>
+
+    <div id="compareModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <span class="close-modal" onclick="closeCompareModal()">&times;</span>
+            <h2 class="modal-title" data-i18n="compareTitle">Kartalarni Solishtirish</h2>
+            <div id="compareContent" style="overflow-x: auto;"></div>
+        </div>
+    </div>
+
+    <div id="successMessage" class="success-message">
+        <div class="checkmark">✓</div>
+        <h3 id="successTitle" data-i18n="successTitle">Muvaffaqiyatli!</h3>
+        <p id="successText" data-i18n="successText">Buyurtmangiz qabul qilindi.</p>
+    </div>
+
+    <button id="backToTop" onclick="scrollToTop()" title="Yuqoriga">↑</button>
+
+    <script>
+        // Translations object
+        const translations = {
+            uz: {
+                skipLink: "Asosiy tarkibga o'tish",
+                cookieText: "Sayt cookie fayllaridan foydalanadi.",
+                cookieBtn: "Roziman",
+                navHome: "Bosh sahifa",
+                navCards: "Kartalar",
+                navAbout: "Biz haqimizda",
+                navContact: "Aloqa",
+                heroTitle: "O'zbekiston Bank Kartalari",
+                heroText: "Milliy va xalqaro to'lov kartalarini bir joydan toping. Humo, Uzcard, Visa, Mastercard va UnionPay kartalarini onlayn buyurtma qiling.",
+                searchPlaceholder: "Karta nomi, bank yoki turini qidiring...",
+                filterAll: "Barchasi",
+                compareText: "ta karta tanlandi",
+                compareBtn: "Solishtirish",
+                clearBtn: "Tozalash",
+                cardsTitle: "Mavjud Kartalar",
+                compareLabel: "Solishtirish",
+                badgePopular: "Ommabop",
+                badgeFast: "Tezkor",
+                badgeInternational: "Xalqaro",
+                badgePremium: "Premium",
+                badgeVIP: "VIP",
+                badgeVirtual: "Virtual",
+                typeNational: "Milliy tizim",
+                typeDual: "Ikki tizimli",
+                typeNatInt: "Milliy + Xalqaro",
+                typeInternational: "Xalqaro tizim",
+                typePremium: "Premium",
+                typeVIP: "VIP Premium",
+                typeChina: "Xitoy tizimi",
+                typeVirtual: "Onlayn karta",
+                priceFree: "Bepul",
+                priceOpen: "ochish",
+                btnOrder: "Buyurtma berish",
+                btnDetails: "Batafsil",
+                featNfc: "Kontaktsiz to'lov (NFC)",
+                featZeroFee: "0% komissiya ichki o'tkazmalar",
+                featVirtual: "Virtual kartani ochish",
+                featDualSystem: "Ikki tizimli karta (Humo + Visa)",
+                featInternational: "Xalqaro to'lovlar",
+                featCurrency: "Valyuta konvertatsiyasi",
+                featAbroad: "Chetda ishlash",
+                featUzbPay: "O'zbekiston bo'ylab to'lovlar",
+                featCash1: "Naqd pul yechish 1%",
+                featOnline: "Onlayn xaridlar",
+                featOneCard: "Bitta karta - ikki tizim",
+                featOnlineReg: "Onlayn rasmiylashtirish",
+                featFreeService: "Bepul xizmat ko'rsatish",
+                feat2mAtm: "Dunyo bo'ylab 2M+ ATM",
+                featMultiCurr: "UZS/USD valyutalar",
+                featTravelIns: "Sayohat sug'urtasi",
+                featFastTrack: "Fast Track aeroport",
+                featConcierge: "Concierge xizmati",
+                featLoungeKey: "Lounge Key - 1000+ zal",
+                featConcierge24: "Concierge 24/7",
+                featIns500: "Sayohat sug'urtasi $500k",
+                feat210Countries: "Dunyo bo'ylab 210 mamlakat",
+                featFastTransfer: "Tezkor o'tkazmalar",
+                featDoubleCash: "Double Cashback",
+                featExclusive: "Exclusive offers",
+                featChinaPay: "Xitoy bo'ylab to'lovlar",
+                featFee07: "0.7% komissiya",
+                featFee05: "0.5% komissiya",
+                featChinaVIP: "Xitoy VIP zallari",
+                featInstant: "Tezda ochiladi",
+                featIntShopping: "Xalqaro xaridlar uchun",
+                featSecurePay: "Xavfsiz internet to'lovlari",
+                featFreeOpen: "Bepul ochish",
+                aboutTitle: "Biz Haqimizda",
+                aboutText1: "O'zbekistonning barcha milliy va xalqaro bank kartalarini bir joyda solishtirish va buyurtma qilish imkonini beruvchi yagona platforma.",
+                aboutText2: "Bizning maqsadimiz - mijozlarga eng qulay, eng arzon va eng mos kartani tanlashda yordam berish. Humo, Uzcard, Visa, Mastercard va UnionPay kartalari haqida to'liq ma'lumot bizda!",
+                statCards: "Turli kartalar",
+                statBanks: "Hamkor banklar",
+                statSupport: "Onlayn qo'llab-quvvatlash",
+                contactTitle: "Aloqa",
+                labelName: "Ismingiz",
+                placeholderName: "Ismingizni kiriting",
+                labelMessage: "Xabar",
+                placeholderMessage: "Xabaringizni yozing...",
+                btnSend: "Yuborish",
+                footerTitle: "Karta Markazi",
+                footerDesc: "O'zbekistonning eng katta bank kartalari markaziy platformasi. Milliy va xalqaro kartalarni solishtiring va buyurtma qiling.",
+                footerCards: "Kartalar",
+                footerLinks: "Foydali havolalar",
+                footerContact: "Aloqa",
+                address: "Toshkent, O'zbekiston",
+                workHours: "Dushanba-Shanba: 9:00 - 18:00",
+                footerRights: "Karta Markazi. Barcha huquqlar himoyalangan.",
+                orderTitle: "Karta Buyurtma Qilish",
+                labelCardType: "Karta turi",
+                labelBank: "Bank",
+                labelPrice: "Narxi",
+                labelFullName: "F.I.Sh.",
+                placeholderFullName: "Familiya Ism Sharifingiz",
+                labelPhone: "Telefon raqam",
+                placeholderPhone: "+998 90 123 45 67",
+                labelPassport: "Pasport seriya va raqami",
+                placeholderPassport: "AA 1234567",
+                labelAddress: "Yetkazib berish manzili",
+                placeholderAddress: "Toshkent sh., ...",
+                btnOrderSubmit: "Buyurtma berish",
+                compareTitle: "Kartalarni Solishtirish",
+                successTitle: "Muvaffaqiyatli!",
+                successText: "Buyurtmangiz qabul qilindi."
+            },
+            ru: {
+                skipLink: "Перейти к основному содержанию",
+                cookieText: "Сайт использует файлы cookie.",
+                cookieBtn: "Согласен",
+                navHome: "Главная",
+                navCards: "Карты",
+                navAbout: "О нас",
+                navContact: "Контакты",
+                heroTitle: "Банковские карты Узбекистана",
+                heroText: "Найдите национальные и международные платежные карты в одном месте. Закажите карты Humo, Uzcard, Visa, Mastercard и UnionPay онлайн.",
+                searchPlaceholder: "Поиск по названию карты, банку или типу...",
+                filterAll: "Все",
+                compareText: "карт выбрано",
+                compareBtn: "Сравнить",
+                clearBtn: "Очистить",
+                cardsTitle: "Доступные карты",
+                compareLabel: "Сравнить",
+                badgePopular: "Популярная",
+                badgeFast: "Быстрая",
+                badgeInternational: "Международная",
+                badgePremium: "Премиум",
+                badgeVIP: "VIP",
+                badgeVirtual: "Виртуальная",
+                typeNational: "Национальная система",
+                typeDual: "Двойная система",
+                typeNatInt: "Национальная + Международная",
+                typeInternational: "Международная система",
+                typePremium: "Премиум",
+                typeVIP: "VIP Премиум",
+                typeChina: "Китайская система",
+                typeVirtual: "Онлайн карта",
+                priceFree: "Бесплатно",
+                priceOpen: "открытие",
+                btnOrder: "Заказать",
+                btnDetails: "Подробнее",
+                featNfc: "Бесконтактная оплата (NFC)",
+                featZeroFee: "0% комиссия внутренние переводы",
+                featVirtual: "Виртуальная карта",
+                featDualSystem: "Двойная система (Humo + Visa)",
+                featInternational: "Международные платежи",
+                featCurrency: "Конвертация валют",
+                featAbroad: "Работа за границей",
+                featUzbPay: "Платежи по Узбекистану",
+                featCash1: "Снятие наличных 1%",
+                featOnline: "Онлайн покупки",
+                featOneCard: "Одна карта - две системы",
+                featOnlineReg: "Онлайн оформление",
+                featFreeService: "Бесплатное обслуживание",
+                feat2mAtm: "2M+ банкоматов по миру",
+                featMultiCurr: "UZS/USD валюты",
+                featTravelIns: "Страхование путешествий",
+                featFastTrack: "Fast Track аэропорт",
+                featConcierge: "Консьерж сервис",
+                featLoungeKey: "Lounge Key - 1000+ залов",
+                featConcierge24: "Консьерж 24/7",
+                featIns500: "Страхование путешествий $500k",
+                feat210Countries: "210 стран мира",
+                featFastTransfer: "Быстрые переводы",
+                featDoubleCash: "Двойной кешбэк",
+                featExclusive: "Эксклюзивные предложения",
+                featChinaPay: "Платежи по Китаю",
+                featFee07: "Комиссия 0.7%",
+                featFee05: "Комиссия 0.5%",
+                featChinaVIP: "VIP залы Китая",
+                featInstant: "Мгновенное открытие",
+                featIntShopping: "Для международных покупок",
+                featSecurePay: "Безопасные интернет платежи",
+                featFreeOpen: "Бесплатное открытие",
+                aboutTitle: "О нас",
+                aboutText1: "Единственная платформа в Узбекистане для сравнения и заказа всех национальных и международных банковских карт в одном месте.",
+                aboutText2: "Наша цель - помочь клиентам выбрать самую удобную, дешевую и подходящую карту. Полная информация о картах Humo, Uzcard, Visa, Mastercard и UnionPay у нас!",
+                statCards: "Различных карт",
+                statBanks: "Банков-партнеров",
+                statSupport: "Онлайн поддержка",
+                contactTitle: "Контакты",
+                labelName: "Ваше имя",
+                placeholderName: "Введите ваше имя",
+                labelMessage: "Сообщение",
+                placeholderMessage: "Напишите ваше сообщение...",
+                btnSend: "Отправить",
+                footerTitle: "Карта Маркази",
+                footerDesc: "Крупнейшая платформа банковских карт Узбекистана. Сравнивайте и заказывайте национальные и международные карты.",
+                footerCards: "Карты",
+                footerLinks: "Полезные ссылки",
+                footerContact: "Контакты",
+                address: "Ташкент, Узбекистан",
+                workHours: "Пн-Сб: 9:00 - 18:00",
+                footerRights: "Карта Маркази. Все права защищены.",
+                orderTitle: "Заказать карту",
+                labelCardType: "Тип карты",
+                labelBank: "Банк",
+                labelPrice: "Цена",
+                labelFullName: "Ф.И.О.",
+                placeholderFullName: "Фамилия Имя Отчество",
+                labelPhone: "Номер телефона",
+                placeholderPhone: "+998 90 123 45 67",
+                labelPassport: "Серия и номер паспорта",
+                placeholderPassport: "AA 1234567",
+                labelAddress: "Адрес доставки",
+                placeholderAddress: "г. Ташкент, ...",
+                btnOrderSubmit: "Заказать",
+                compareTitle: "Сравнение карт",
+                successTitle: "Успешно!",
+                successText: "Ваш заказ принят."
+            },
+            en: {
+                skipLink: "Skip to main content",
+                cookieText: "This website uses cookies.",
+                cookieBtn: "Accept",
+                navHome: "Home",
+                navCards: "Cards",
+                navAbout: "About us",
+                navContact: "Contact",
+                heroTitle: "Uzbekistan Bank Cards",
+                heroText: "Find national and international payment cards in one place. Order Humo, Uzcard, Visa, Mastercard and UnionPay cards online.",
+                searchPlaceholder: "Search by card name, bank or type...",
+                filterAll: "All",
+                compareText: "cards selected",
+                compareBtn: "Compare",
+                clearBtn: "Clear",
+                cardsTitle: "Available Cards",
+                compareLabel: "Compare",
+                badgePopular: "Popular",
+                badgeFast: "Fast",
+                badgeInternational: "International",
+                badgePremium: "Premium",
+                badgeVIP: "VIP",
+                badgeVirtual: "Virtual",
+                typeNational: "National system",
+                typeDual: "Dual system",
+                typeNatInt: "National + International",
+                typeInternational: "International system",
+                typePremium: "Premium",
+                typeVIP: "VIP Premium",
+                typeChina: "China system",
+                typeVirtual: "Online card",
+                priceFree: "Free",
+                priceOpen: "opening",
+                btnOrder: "Order now",
+                btnDetails: "Details",
+                featNfc: "Contactless payment (NFC)",
+                featZeroFee: "0% commission internal transfers",
+                featVirtual: "Virtual card opening",
+                featDualSystem: "Dual system card (Humo + Visa)",
+                featInternational: "International payments",
+                featCurrency: "Currency conversion",
+                featAbroad: "Works abroad",
+                featUzbPay: "Payments across Uzbekistan",
+                featCash1: "Cash withdrawal 1%",
+                featOnline: "Online shopping",
+                featOneCard: "One card - two systems",
+                featOnlineReg: "Online registration",
+                featFreeService: "Free service",
+                feat2mAtm: "2M+ ATMs worldwide",
+                featMultiCurr: "UZS/USD currencies",
+                featTravelIns: "Travel insurance",
+                featFastTrack: "Fast Track airport",
+                featConcierge: "Concierge service",
+                featLoungeKey: "Lounge Key - 1000+ lounges",
+                featConcierge24: "Concierge 24/7",
+                featIns500: "Travel insurance $500k",
+                feat210Countries: "210 countries worldwide",
+                featFastTransfer: "Fast transfers",
+                featDoubleCash: "Double Cashback",
+                featExclusive: "Exclusive offers",
+                featChinaPay: "Payments across China",
+                featFee07: "0.7% commission",
+                featFee05: "0.5% commission",
+                featChinaVIP: "China VIP lounges",
+                featInstant: "Instant opening",
+                featIntShopping: "For international shopping",
+                featSecurePay: "Secure online payments",
+                featFreeOpen: "Free opening",
+                aboutTitle: "About Us",
+                aboutText1: "The only platform in Uzbekistan to compare and order all national and international bank cards in one place.",
+                aboutText2: "Our goal is to help customers choose the most convenient, cheapest and most suitable card. Complete information about Humo, Uzcard, Visa, Mastercard and UnionPay cards is here!",
+                statCards: "Different cards",
+                statBanks: "Partner banks",
+                statSupport: "Online support",
+                contactTitle: "Contact",
+                labelName: "Your name",
+                placeholderName: "Enter your name",
+                labelMessage: "Message",
+                placeholderMessage: "Write your message...",
+                btnSend: "Send",
+                footerTitle: "Karta Markazi",
+                footerDesc: "Uzbekistan's largest bank card platform. Compare and order national and international cards.",
+                footerCards: "Cards",
+                footerLinks: "Useful links",
+                footerContact: "Contact",
+                address: "Tashkent, Uzbekistan",
+                workHours: "Mon-Sat: 9:00 - 18:00",
+                footerRights: "Karta Markazi. All rights reserved.",
+                orderTitle: "Order Card",
+                labelCardType: "Card type",
+                labelBank: "Bank",
+                labelPrice: "Price",
+                labelFullName: "Full name",
+                placeholderFullName: "Last Name First Name Patronymic",
+                labelPhone: "Phone number",
+                placeholderPhone: "+998 90 123 45 67",
+                labelPassport: "Passport series and number",
+                placeholderPassport: "AA 1234567",
+                labelAddress: "Delivery address",
+                placeholderAddress: "Tashkent city, ...",
+                btnOrderSubmit: "Order now",
+                compareTitle: "Compare Cards",
+                successTitle: "Success!",
+                successText: "Your order has been accepted."
+            }
+        };
+
+        let currentLang = localStorage.getItem('language') || 'uz';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('language', lang);
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(lang)) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                }
+            });
+            
+            document.documentElement.lang = lang === 'uz' ? 'uz' : lang === 'ru' ? 'ru' : 'en';
+        }
+
+        function acceptCookies() {
+            document.getElementById('cookieConsent').style.display = 'none';
+            localStorage.setItem('cookiesAccepted', 'true');
+        }
+
+        if (!localStorage.getItem('cookiesAccepted')) {
+            document.getElementById('cookieConsent').style.display = 'block';
+        }
+
+        function filterCards(category) {
+            const cards = document.querySelectorAll('.card-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                const btnText = btn.textContent.toLowerCase();
+                if (category === 'all' && btnText.includes(currentLang === 'uz' ? 'barcha' : currentLang === 'ru' ? 'все' : 'all')) {
+                    btn.classList.add('active');
+                } else if (btnText.includes(category)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeInUp 0.6s ease forwards';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        document.getElementById('cardSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.card-item');
+            
+            cards.forEach(card => {
+                const cardName = card.querySelector('.card-name').textContent.toLowerCase();
+                const bankName = card.querySelector('.card-bank').textContent.toLowerCase();
+                const cardType = card.querySelector('.card-type').textContent.toLowerCase();
+                
+                if (cardName.includes(searchTerm) || bankName.includes(searchTerm) || cardType.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        function openModal(cardName, bankName, price) {
+            document.getElementById('cardType').value = cardName;
+            document.getElementById('bankName').value = bankName;
+            document.getElementById('price').value = price === 0 ? translations[currentLang].priceFree : price.toLocaleString() + ' so\'m';
+            document.getElementById('orderModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function handleOrder(e) {
+            e.preventDefault();
+            const spinner = document.querySelector('.spinner');
+            const btn = document.querySelector('.submit-btn');
+            
+            spinner.style.display = 'inline-block';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                spinner.style.display = 'none';
+                btn.disabled = false;
+                closeModal();
+                showSuccess(translations[currentLang].successTitle, translations[currentLang].successText);
+                document.getElementById('orderForm').reset();
+            }, 2000);
+        }
+
+        const cardDetails = {
+            'humo-classic': {
+                title: 'Humo Classic',
+                features: ['Kontaktsiz to\'lov (NFC)', '0% komissiya ichki o\'tkazmalar', 'HumoPay', 'Virtual kartani ochish'],
+                limits: ['Kunlik yechim: 10,000,000 so\'m', 'Oylik xaridlar: 50,000,000 so\'m', 'Karta muddati: 5 yil'],
+                bank: 'Milliy Bank (NBU)'
+            },
+            'humo-visa': {
+                title: 'Humo Visa Co-Badge',
+                features: ['Ikki tizimli karta (Humo + Visa)', 'Xalqaro to\'lovlar', 'Valyuta konvertatsiyasi', 'Chetda ishlash'],
+                limits: ['Kunlik yechim: 15,000,000 so\'m', 'Xalqaro to\'lovlar: $10,000/oy', 'Karta muddati: 5 yil'],
+                bank: 'Trustbank'
+            },
+            'uzcard-standard': {
+                title: 'Uzcard Standard',
+                features: ['O\'zbekiston bo\'ylab to\'lovlar', 'P2P o\'tkazmalar', 'Naqd pul yechish 1%', 'Onlayn xaridlar'],
+                limits: ['Kunlik yechim: 10,000,000 so\'m', 'Oylik xaridlar: 100,000,000 so\'m', 'Karta muddati: 5 yil'],
+                bank: 'Kapitalbank'
+            },
+            'uzcard-duo': {
+                title: 'Uzcard Duo',
+                features: ['Bitta karta - ikki tizim', 'Uzcard + Mastercard', 'Onlayn rasmiylashtirish', 'Bepul xizmat ko\'rsatish'],
+                limits: ['Kunlik yechim: 20,000,000 so\'m', 'Xalqaro to\'lovlar: $5,000/oy', 'Karta muddati: 5 yil'],
+                bank: 'Ipak Yuli Bank'
+            },
+            'visa-classic': {
+                title: 'Visa Classic',
+                features: ['Dunyo bo\'ylab 2M+ ATM', 'UZS/USD valyutalar', 'Onlayn xaridlar', 'GCAS yordam xizmati'],
+                limits: ['Kunlik yechim: 15,000,000 so\'m', 'Xalqaro to\'lovlar: $20,000/oy', 'Karta muddati: 5 yil'],
+                bank: 'Kapitalbank'
+            },
+            'visa-platinum': {
+                title: 'Visa Platinum',
+                features: ['DragonPass lounge access', 'Sayohat sug\'urtasi', 'Fast Track aeroport', 'Concierge xizmati'],
+                limits: ['Kunlik yechim: 50,000,000 so\'m', 'Xalqaro to\'lovlar: $50,000/oy', 'Karta muddati: 5 yil'],
+                bank: 'Milliy Bank (NBU)'
+            },
+            'visa-infinite': {
+                title: 'Visa Infinite',
+                features: ['Lounge Key - 1000+ zal', 'Fast Track aeroport', 'Concierge 24/7', 'Sayohat sug\'urtasi $500k'],
+                limits: ['Kunlik yechim: Cheksiz', 'Xalqaro to\'lovlar: $100,000/oy', 'Karta muddati: 5 yil'],
+                bank: 'Orient Finans Bank'
+            },
+            'mc-standard': {
+                title: 'Mastercard Standard',
+                features: ['Dunyo bo\'ylab 210 mamlakat', 'Mastercard ID Check', 'Priceless Cities', 'Tezkor o\'tkazmalar'],
+                limits: ['Kunlik yechim: 15,000,000 so\'m', 'Xalqaro to\'lovlar: $20,000/oy', 'Karta muddati: 5 yil'],
+                bank: 'Hamkorbank'
+            },
+            'mc-elite': {
+                title: 'Mastercard World Elite',
+                features: ['LoungeKey zallariga kirish', 'World Elite Concierge', 'Double Cashback', 'Exclusive offers'],
+                limits: ['Kunlik yechim: 100,000,000 so\'m', 'Xalqaro to\'lovlar: $100,000/oy', 'Karta muddati: 5 yil'],
+                bank: 'Ipak Yuli Bank'
+            },
+            'union-start': {
+                title: 'UnionPay Start',
+                features: ['Xitoy bo\'ylab to\'lovlar', 'AliExpress, TaoBao', '0.7% komissiya', 'Bepul xizmat ko\'rsatish'],
+                limits: ['Kunlik yechim: 10,000,000 so\'m', 'Xitoy to\'lovlar: $10,000/oy', 'Karta muddati: 5 yil'],
+                bank: 'Ipak Yuli Bank'
+            },
+            'union-platinum': {
+                title: 'UnionPay Platinum',
+                features: ['Premium xizmat ko\'rsatish', '0.5% komissiya', 'Xitoy VIP zallari', 'Travel insurance'],
+                limits: ['Kunlik yechim: 50,000,000 so\'m', 'Xitoy to\'lovlar: $50,000/oy', 'Karta muddati: 5 yil'],
+                bank: 'Agrobank'
+            },
+            'visa-virtual': {
+                title: 'Visa Virtual',
+                features: ['Tezda ochiladi', 'Xalqaro xaridlar uchun', 'Xavfsiz internet to\'lovlari', 'Bepul ochish'],
+                limits: ['Onlayn xaridlar: $5,000/oy', 'Karta muddati: 3 yil', 'Faqat internet uchun'],
+                bank: 'TBC Bank'
+            }
+        };
+
+        function openDetails(cardId) {
+            const details = cardDetails[cardId];
+            if (!details) return;
+            
+            let html = `
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">Bank</div>
+                        <div class="detail-value">${details.bank}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">${currentLang === 'uz' ? 'Karta turi' : currentLang === 'ru' ? 'Тип карты' : 'Card type'}</div>
+                        <div class="detail-value">${details.title}</div>
+                    </div>
+                </div>
+                <h3 style="color: var(--atlas-yashil); margin: 1.5rem 0 1rem; font-family: 'Cormorant Garamond', serif;">${currentLang === 'uz' ? 'Imkoniyatlar' : currentLang === 'ru' ? 'Возможности' : 'Features'}</h3>
+                <ul style="list-style: none; padding: 0;">
+                    ${details.features.map(f => `<li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;"><span style="position: absolute; left: 0; color: var(--oltin);">✓</span>${f}</li>`).join('')}
+                </ul>
+                <h3 style="color: var(--atlas-yashil); margin: 1.5rem 0 1rem; font-family: 'Cormorant Garamond', serif;">${currentLang === 'uz' ? 'Limitlar' : currentLang === 'ru' ? 'Лимиты' : 'Limits'}</h3>
+                <ul style="list-style: none; padding: 0;">
+                    ${details.limits.map(l => `<li style="padding: 0.5rem 0; padding-left: 1.5rem; position: relative;"><span style="position: absolute; left: 0; color: var(--oltin);">•</span>${l}</li>`).join('')}
+                </ul>
+            `;
+            
+            document.getElementById('detailsContent').innerHTML = html;
+            document.getElementById('detailsTitle').textContent = details.title;
+            document.getElementById('detailsModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDetails() {
+            document.getElementById('detailsModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        let compareList = [];
+
+        function toggleCompare(cardId, cardName, bankName) {
+            const index = compareList.findIndex(c => c.id === cardId);
+            if (index > -1) {
+                compareList.splice(index, 1);
+            } else {
+                if (compareList.length >= 3) {
+                    alert(currentLang === 'uz' ? 'Eng ko\'p 3 ta kartani solishtirish mumkin!' : currentLang === 'ru' ? 'Можно сравнить максимум 3 карты!' : 'You can compare up to 3 cards!');
+                    document.getElementById(`compare-${cardId}`).checked = false;
+                    return;
+                }
+                compareList.push({ id: cardId, name: cardName, bank: bankName });
+            }
+            updateCompareBar();
+        }
+
+        function updateCompareBar() {
+            const bar = document.getElementById('compareBar');
+            const count = document.getElementById('compareCount');
+            
+            count.textContent = compareList.length;
+            
+            if (compareList.length > 0) {
+                bar.classList.add('active');
+            } else {
+                bar.classList.remove('active');
+            }
+        }
+
+        function clearCompare() {
+            compareList = [];
+            document.querySelectorAll('.card-compare input[type="checkbox"]').forEach(cb => cb.checked = false);
+            updateCompareBar();
+        }
+
+        function openCompareModal() {
+            if (compareList.length < 2) {
+                alert(currentLang === 'uz' ? 'Kamida 2 ta kartani tanlang!' : currentLang === 'ru' ? 'Выберите минимум 2 карты!' : 'Select at least 2 cards!');
+                return;
+            }
+            
+            const headers = {
+                uz: ['Xususiyat', ...compareList.map(c => c.name)],
+                ru: ['Характеристика', ...compareList.map(c => c.name)],
+                en: ['Feature', ...compareList.map(c => c.name)]
+            };
+            
+            let html = '<table style="width: 100%; border-collapse: collapse;">';
+            html += '<tr>' + headers[currentLang].map(h => `<th style="padding: 1rem; border-bottom: 2px solid var(--oltin); text-align: left;">${h}</th>`).join('') + '</tr>';
+            
+            const features = currentLang === 'uz' ? ['Bank', 'Karta turi', 'Xalqaro to\'lovlar', 'Lounge access', 'Concierge', 'Keshbek'] : 
+                            currentLang === 'ru' ? ['Банк', 'Тип карты', 'Международные платежи', 'Lounge доступ', 'Консьерж', 'Кешбэк'] :
+                            ['Bank', 'Card type', 'International payments', 'Lounge access', 'Concierge', 'Cashback'];
+            
+            features.forEach((feature, idx) => {
+                html += `<tr><td style="padding: 1rem; border-bottom: 1px solid #ddd; font-weight: 600;">${feature}</td>`;
+                compareList.forEach(card => {
+                    const details = cardDetails[card.id] || {};
+                    let value = '-';
+                    if (idx === 0) value = details.bank || card.bank;
+                    else if (idx === 1) value = details.title || card.name;
+                    else if (details.features) {
+                        const f = details.features.join(' ').toLowerCase();
+                        if (idx === 2) value = (f.includes('xalqaro') || f.includes('dunyo') || f.includes('международн') || f.includes('international')) ? '✓' : '✗';
+                        else if (idx === 3) value = (f.includes('lounge') || f.includes('zal') || f.includes('зал') || f.includes('lounges')) ? '✓' : '✗';
+                        else if (idx === 4) value = (f.includes('concierge') || f.includes('консьерж')) ? '✓' : '✗';
+                        else if (idx === 5) value = (f.includes('cashback') || f.includes('keshbek') || f.includes('кешбэк')) ? '✓' : '✗';
+                    }
+                    html += `<td style="padding: 1rem; border-bottom: 1px solid #ddd;">${value}</td>`;
+                });
+                html += '</tr>';
+            });
+            
+            html += '</table>';
+            document.getElementById('compareContent').innerHTML = html;
+            document.getElementById('compareModal').style.display = 'flex';
+        }
+
+        function closeCompareModal() {
+            document.getElementById('compareModal').style.display = 'none';
+        }
+
+        function showSuccess(title, text) {
+            const msg = document.getElementById('successMessage');
+            document.getElementById('successTitle').textContent = title;
+            if (text) document.getElementById('successText').textContent = text;
+            msg.style.display = 'block';
+            
+            setTimeout(() => {
+                msg.style.display = 'none';
+            }, 3000);
+        }
+
+        window.onscroll = function() {
+            const btn = document.getElementById('backToTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        document.querySelectorAll('input[required]').forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.value) {
+                    this.classList.add('success');
+                    this.classList.remove('error');
+                } else {
+                    this.classList.add('error');
+                    this.classList.remove('success');
+                }
+            });
+        });
+
+        setLanguage(currentLang);
+    </script>
+</body>
+</html>
